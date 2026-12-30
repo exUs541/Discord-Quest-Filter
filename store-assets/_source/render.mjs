@@ -54,7 +54,7 @@ const worker = context.serviceWorkers()[0] ?? (await context.waitForEvent('servi
 const page = await context.newPage();
 
 async function questShot({ enabled }) {
-  await worker.evaluate((value) => chrome.storage.local.set({ enabled: value }), enabled);
+  await worker.evaluate((value) => chrome.storage.local.set({ extensionEnabled: value }), enabled);
   await page.setViewportSize({ width: 1120, height: 580 });
   await page.goto('https://discord.com/quest-home');
   await page.waitForTimeout(500);

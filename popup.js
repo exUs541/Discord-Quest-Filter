@@ -35,13 +35,13 @@ function savePrefs() {
 }
 
 document.getElementById('version').textContent = `v${chrome.runtime.getManifest().version}`;
-chrome.storage.local.get(['enabled', 'prefs']).then(({ enabled, prefs }) => {
-  renderEnabled(enabled !== false);
+chrome.storage.local.get(['extensionEnabled', 'prefs']).then(({ extensionEnabled, prefs }) => {
+  renderEnabled(extensionEnabled !== false);
   renderPrefs(prefs);
 });
 
 enabledInput.addEventListener('change', () => {
-  chrome.storage.local.set({ enabled: enabledInput.checked });
+  chrome.storage.local.set({ extensionEnabled: enabledInput.checked });
   renderEnabled(enabledInput.checked);
 });
 for (const control of [sortSelect, ...chips]) control.addEventListener('change', savePrefs);

@@ -1,7 +1,7 @@
 // Keeps the toolbar badge in step with the on/off switch.
 async function paintBadge() {
-  const { enabled } = await chrome.storage.local.get('enabled');
-  await chrome.action.setBadgeText({ text: enabled === false ? 'OFF' : '' });
+  const { extensionEnabled } = await chrome.storage.local.get('extensionEnabled');
+  await chrome.action.setBadgeText({ text: extensionEnabled === false ? 'OFF' : '' });
 }
 
 chrome.runtime.onInstalled.addListener(paintBadge);

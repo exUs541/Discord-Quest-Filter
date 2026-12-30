@@ -4,8 +4,8 @@
   'use strict';
 
   async function apply() {
-    const { enabled, prefs } = await chrome.storage.local.get(['enabled', 'prefs']);
-    document.documentElement.toggleAttribute('data-qf-off', enabled === false);
+    const { extensionEnabled, prefs } = await chrome.storage.local.get(['extensionEnabled', 'prefs']);
+    document.documentElement.toggleAttribute('data-qf-off', extensionEnabled === false);
     document.documentElement.setAttribute('data-qf-prefs', JSON.stringify(prefs ?? {}));
   }
 
