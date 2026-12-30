@@ -1,2 +1,38 @@
-# Discord-Quest-Filter
-Hides the Discord quests you have already claimed. Chrome and Edge extension.
+# Quest Filter for Discord
+
+Hides the quests you have already claimed on https://discord.com/quest-home.
+
+- Claimed quests disappear; quests whose reward you still need to claim stay.
+- A small button at the bottom right shows how many are hidden. Click it to
+  show them, click again to hide them.
+- The "Claimed Quests" view is left as it is.
+- The power button in the toolbar popup switches the filter off and on.
+
+Works in Discord in the browser, not in the desktop app.
+
+## Install (unpacked)
+
+1. Open `brave://extensions` (or `chrome://extensions`, `edge://extensions`).
+2. Turn on developer mode and choose "Load unpacked".
+3. Select this folder.
+4. Reload https://discord.com/quest-home
+
+## Privacy
+
+The extension runs on discord.com and uses `storage` for one setting, the on/off
+switch. It reads the quest tiles on the page and sends nothing.
+
+## Tests
+
+    node tests/e2e.mjs
+
+Needs Playwright with Chromium.
+
+Store texts and images are in [store-assets](store-assets/listing.md), the release
+process in [RELEASING.md](.github/RELEASING.md).
+
+This extension is not affiliated with Discord.
+
+## License
+
+CC BY-NC 4.0, see [LICENSE](LICENSE). Commercial use only by prior agreement.

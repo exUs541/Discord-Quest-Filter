@@ -1,0 +1,36 @@
+html:not([data-qf-show]) [data-qf-claimed] {
+  display: none !important;
+}
+
+.qf-pill {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: #2b2d31;
+  color: #dbdee1;
+  font: 500 13px/1.2 var(--font-primary, system-ui), sans-serif;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+.qf-pill:hover {
+  background: #35373c;
+  color: #fff;
+}
+
+.qf-pill svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

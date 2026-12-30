@@ -1,0 +1,96 @@
+/* Standard popup layout of the exUs541 extensions, system themed. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --surface: #f5f6f8;
+  --line: #dde1e8;
+  --text: #15171c;
+  --muted: #5b616e;
+  --accent: #4752c4;
+  --on-accent: #ffffff;
+  --heart: #e11d48;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131519;
+    --surface: #1b1e24;
+    --line: #2e323b;
+    --text: #e9ebf0;
+    --muted: #9aa1ae;
+    --accent: #949cf7;
+    --on-accent: #14163a;
+    --heart: #fb7185;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: 360px;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 8px; }
+h1 { font-size: 15px; font-weight: 650; color: var(--accent); }
+
+/* Master switch: a round power button, accent colour while on, grey while off */
+.power-toggle { position: relative; display: inline-flex; cursor: pointer; }
+.power-toggle input { position: absolute; width: 0; height: 0; opacity: 0; }
+.power-button {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--line);
+  color: var(--muted);
+}
+.power-toggle input:checked + .power-button { background: var(--accent); color: var(--on-accent); }
+.power-toggle:hover .power-button { filter: brightness(0.92); }
+.power-toggle input:focus-visible + .power-button { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+main { display: flex; flex-direction: column; gap: 12px; padding: 12px 16px 16px; }
+.card { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+#off-note { background: var(--surface); color: var(--muted); }
+[hidden] { display: none; }
+.action-btn {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  font-weight: 550;
+  text-align: center;
+  text-decoration: none;
+}
+.action-btn:hover { background: var(--surface); }
+
+footer {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px;
+  padding: 10px 16px 14px;
+  border-top: 1px solid var(--line);
+}
+.footer-version { justify-self: start; font-size: 11px; color: var(--muted); }
+.footer-feedback { justify-self: end; font-size: 11px; color: var(--accent); text-decoration: none; }
+.footer-feedback:hover { text-decoration: underline; }
+.support-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.support-btn svg { color: var(--heart); }
+.support-btn:hover { background: var(--accent); color: var(--on-accent); }
+.support-btn:hover svg { color: var(--on-accent); }
