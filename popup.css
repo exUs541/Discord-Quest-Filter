@@ -58,6 +58,33 @@ h1 { font-size: 15px; font-weight: 650; color: var(--accent); }
 .power-toggle input:focus-visible + .power-button { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 main { display: flex; flex-direction: column; gap: 12px; padding: 12px 16px 16px; }
+#settings { display: flex; flex-direction: column; gap: 12px; }
+#settings[hidden] { display: none; }
+.legend { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+select {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+fieldset { border: 0; }
+.chip { display: inline-block; margin: 0 4px 6px 0; cursor: pointer; }
+.chip input { position: absolute; width: 0; height: 0; opacity: 0; }
+.chip span {
+  display: inline-block;
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.chip input:checked + span { border-color: var(--accent); color: var(--text); text-decoration: none; }
+.chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.link-btn { align-self: flex-start; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; }
+.hint { font-size: 12px; color: var(--muted); }
 .card { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
 #off-note { background: var(--surface); color: var(--muted); }
 [hidden] { display: none; }

@@ -63,7 +63,7 @@ async function questShot({ enabled }) {
 
 const before = await questShot({ enabled: false });
 const after = await questShot({ enabled: true });
-await page.setViewportSize({ width: 720, height: 480 });
+await page.setViewportSize({ width: 720, height: 800 });
 await page.goto(`chrome-extension://${new URL(worker.url()).host}/popup.html`);
 await page.evaluate(() => (document.body.style.zoom = '2'));
 await page.waitForTimeout(300);
@@ -94,8 +94,8 @@ await compose('screenshots/screenshot-1-claimed-hidden.png', 1280, 800,
 await compose('screenshots/screenshot-2-before.png', 1280, 800,
   slide('No more wasted space', 'Without the filter, claimed quests keep filling the page', shot(before)));
 await compose('screenshots/screenshot-3-popup.png', 1280, 800,
-  slide('One click on, one click off', 'Switch the filter off any time from the toolbar',
-    `<div style="display:flex;justify-content:center;margin-top:50px"><img src="${popup}" style="width:720px;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.4)"></div>`));
+  slide('Sort and filter your way', 'Most Orbs first, ending soonest, or only the quest types you like',
+    `<div style="display:flex;justify-content:center;margin-top:26px"><img src="${popup}" style="width:430px;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.4)"></div>`));
 
 const brand = (iconSize, title, size, text) =>
   `<div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">

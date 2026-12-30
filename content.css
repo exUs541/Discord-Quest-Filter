@@ -1,4 +1,4 @@
-html:not([data-qf-show]) [data-qf-claimed] {
+html:not([data-qf-show]) [data-qf-hidden] {
   display: none !important;
 }
 

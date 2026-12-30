@@ -1,12 +1,14 @@
 // content.js runs in the page's world and has no extension APIs. This script
-// hands it the on/off switch as an attribute on <html>.
+// hands it the popup's settings as attributes on <html>.
 (() => {
   'use strict';
 
-  const apply = (enabled) => document.documentElement.toggleAttribute('data-qf-off', enabled === false);
+  async function apply() {
+    const { enabled, prefs } = await chrome.storage.local.get(['enabled', 'prefs']);
+    document.documentElement.toggleAttribute('data-qf-off', enabled === false);
+    document.documentElement.setAttribute('data-qf-prefs', JSON.stringify(prefs ?? {}));
+  }
 
-  chrome.storage.local.get('enabled').then(({ enabled }) => apply(enabled));
-  chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === 'local' && changes.enabled) apply(changes.enabled.newValue);
-  });
+  apply();
+  chrome.storage.onChanged.addListener(apply);
 })();

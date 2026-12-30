@@ -3,6 +3,8 @@
 Hides the quests you have already claimed on https://discord.com/quest-home.
 
 - Claimed quests disappear; quests whose reward you still need to claim stay.
+- Sort by most Orbs, ending soonest or newest, and filter by reward and quest
+  type in the toolbar popup. Changes apply right away.
 - A small button at the bottom right shows how many are hidden. Click it to
   show them, click again to hide them.
 - The "Claimed Quests" view is left as it is.
@@ -19,8 +21,8 @@ Works in Discord in the browser, not in the desktop app.
 
 ## Privacy
 
-The extension runs on discord.com and uses `storage` for one setting, the on/off
-switch. It reads the quest tiles on the page and sends nothing.
+The extension runs on discord.com and uses `storage` for your settings (on/off,
+sorting, filters). It reads the quest tiles on the page and sends nothing.
 
 ## Tests
 

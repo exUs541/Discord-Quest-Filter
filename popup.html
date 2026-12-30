@@ -25,7 +25,38 @@
 
   <main>
     <p id="off-note" class="card" role="status" hidden>Quest Filter is off. Discord shows all quests.</p>
-    <p id="on-note" class="card">Quests you have already claimed are hidden. To peek at them, use the counter button at the bottom right of the quest page.</p>
+    <div id="settings">
+      <label class="field">
+        <span class="legend">Sort by</span>
+        <select id="sort">
+          <option value="default">Discord's order</option>
+          <option value="orbs">Most Orbs first</option>
+          <option value="ending">Ending soonest</option>
+          <option value="newest">Newest first</option>
+        </select>
+      </label>
+
+      <fieldset>
+        <legend class="legend">Show rewards</legend>
+        <label class="chip"><input type="checkbox" data-group="hiddenRewards" value="orbs" checked><span>Orbs</span></label>
+        <label class="chip"><input type="checkbox" data-group="hiddenRewards" value="collectible" checked><span>Decorations</span></label>
+        <label class="chip"><input type="checkbox" data-group="hiddenRewards" value="ingame" checked><span>In-game items</span></label>
+        <label class="chip"><input type="checkbox" data-group="hiddenRewards" value="code" checked><span>Codes</span></label>
+        <label class="chip"><input type="checkbox" data-group="hiddenRewards" value="nitro" checked><span>Nitro</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend class="legend">Show quest types</legend>
+        <label class="chip"><input type="checkbox" data-group="hiddenTasks" value="video" checked><span>Watch video</span></label>
+        <label class="chip"><input type="checkbox" data-group="hiddenTasks" value="play" checked><span>Play</span></label>
+        <label class="chip"><input type="checkbox" data-group="hiddenTasks" value="stream" checked><span>Stream</span></label>
+        <label class="chip"><input type="checkbox" data-group="hiddenTasks" value="activity" checked><span>Activity</span></label>
+        <label class="chip"><input type="checkbox" data-group="hiddenTasks" value="console" checked><span>Console</span></label>
+      </fieldset>
+
+      <button type="button" id="reset" class="link-btn" hidden>Reset sorting and filters</button>
+      <p class="hint">Claimed quests are always hidden. The button at the bottom right of the quest page shows everything.</p>
+    </div>
     <a class="action-btn" href="https://discord.com/quest-home" target="_blank" rel="noopener noreferrer">Open quest page</a>
   </main>
 
