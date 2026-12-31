@@ -1,5 +1,8 @@
 # Quest Filter for Discord
 
+[![Edge Add-ons](https://img.shields.io/badge/Edge%20Add--ons-Install-0078D4?logo=microsoftedge&logoColor=white)](https://microsoftedge.microsoft.com/addons/detail/quest-filter-for-discord/hbmbmjbhkmkckapehalhaahokpnmidgo)
+[![CI](https://github.com/exUs541/Discord-Quest-Filter/actions/workflows/ci.yml/badge.svg)](https://github.com/exUs541/Discord-Quest-Filter/actions/workflows/ci.yml)
+
 Hides the quests you have already claimed on https://discord.com/quest-home.
 
 - Claimed quests disappear; quests whose reward you still need to claim stay.
@@ -11,6 +14,10 @@ Hides the quests you have already claimed on https://discord.com/quest-home.
 - The power button in the toolbar popup switches the filter off and on.
 
 Works in Discord in the browser, not in the desktop app.
+
+## Install
+
+[Get it from Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/quest-filter-for-discord/hbmbmjbhkmkckapehalhaahokpnmidgo).
 
 ## Install (unpacked)
 
