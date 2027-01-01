@@ -1,5 +1,6 @@
 # Quest Filter for Discord
 
+[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Install-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/quest-filter-for-discord/bipedophgelkocofdanhonknekhnonlc)
 [![Edge Add-ons](https://img.shields.io/badge/Edge%20Add--ons-Install-0078D4?logo=microsoftedge&logoColor=white)](https://microsoftedge.microsoft.com/addons/detail/quest-filter-for-discord/hbmbmjbhkmkckapehalhaahokpnmidgo)
 [![CI](https://github.com/exUs541/Discord-Quest-Filter/actions/workflows/ci.yml/badge.svg)](https://github.com/exUs541/Discord-Quest-Filter/actions/workflows/ci.yml)
 
@@ -17,7 +18,7 @@ Works in Discord in the browser, not in the desktop app.
 
 ## Install
 
-[Get it from Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/quest-filter-for-discord/hbmbmjbhkmkckapehalhaahokpnmidgo).
+Get it from the [Chrome Web Store](https://chromewebstore.google.com/detail/quest-filter-for-discord/bipedophgelkocofdanhonknekhnonlc) or [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/quest-filter-for-discord/hbmbmjbhkmkckapehalhaahokpnmidgo).
 
 ## Install (unpacked)
 
