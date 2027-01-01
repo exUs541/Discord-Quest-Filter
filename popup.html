@@ -26,6 +26,17 @@
   <main>
     <p id="off-note" class="card" role="status" hidden>Quest Filter is off. Discord shows all quests.</p>
     <div id="settings">
+      <div class="card">
+        <label class="switch-row">
+          <span>Hide claimed quests</span>
+          <input type="checkbox" role="switch" data-toggle="hideClaimed" checked>
+        </label>
+        <label class="switch-row">
+          <span>Button on the quest page<small>Shows how many are hidden and reveals them</small></span>
+          <input type="checkbox" role="switch" data-toggle="showButton" checked>
+        </label>
+      </div>
+
       <label class="field">
         <span class="legend">Sort by</span>
         <select id="sort">
@@ -55,7 +66,6 @@
       </fieldset>
 
       <button type="button" id="reset" class="link-btn" hidden>Reset sorting and filters</button>
-      <p class="hint">Claimed quests are always hidden. The button at the bottom right of the quest page shows everything.</p>
     </div>
     <a class="action-btn" href="https://discord.com/quest-home" target="_blank" rel="noopener noreferrer">Open quest page</a>
   </main>

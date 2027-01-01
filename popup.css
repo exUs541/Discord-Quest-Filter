@@ -84,7 +84,27 @@ fieldset { border: 0; }
 .chip input:checked + span { border-color: var(--accent); color: var(--text); text-decoration: none; }
 .chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
 .link-btn { align-self: flex-start; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; }
-.hint { font-size: 12px; color: var(--muted); }
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 5px 0; cursor: pointer; }
+.switch-row small { display: block; font-size: 11px; color: var(--muted); }
+.switch-row input {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 34px; height: 20px;
+  border-radius: 999px;
+  background: var(--line);
+  cursor: pointer;
+}
+.switch-row input::after {
+  content: "";
+  position: absolute; top: 3px; left: 3px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform 0.12s;
+}
+.switch-row input:checked { background: var(--accent); }
+.switch-row input:checked::after { background: var(--on-accent); transform: translateX(14px); }
 .card { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
 #off-note { background: var(--surface); color: var(--muted); }
 [hidden] { display: none; }

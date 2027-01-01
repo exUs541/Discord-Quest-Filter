@@ -172,6 +172,34 @@ assert.equal(await onScreen(), '36');
 await inPopup(() => popup.locator('#reset').click());
 assert.equal(await onScreen(), '356');
 assert.equal(await popup.locator('#reset').isHidden(), true);
+
+// Hiding claimed quests and the button on the page each have their own switch.
+const toggle = (name) => popup.locator(`[data-toggle="${name}"]`).click();
+await pill.click();
+await inPopup(() => toggle('hideClaimed'));
+assert.equal(await onScreen(), '123456');
+assert.equal(await pill.count(), 0);
+// Filters still apply while claimed quests are shown.
+await inPopup(() => chip('Orbs'));
+assert.equal(await onScreen(), '1245');
+assert.equal((await pill.innerText()).trim(), '2 filtered quests hidden');
+await inPopup(() => chip('Orbs'));
+await inPopup(() => toggle('hideClaimed'));
+assert.equal(await onScreen(), '356');
+
+await pill.click();
+await inPopup(() => toggle('showButton'));
+assert.equal(await onScreen(), '356'); // no button left, so nothing stays revealed
+assert.equal(await pill.count(), 0);
+// Resetting sorting and filters leaves the feature switches alone.
+await inPopup(() => popup.selectOption('#sort', 'orbs'));
+await inPopup(() => popup.locator('#reset').click());
+assert.equal(await popup.locator('[data-toggle="showButton"]').isChecked(), false);
+await popup.reload();
+assert.equal(await popup.locator('[data-toggle="showButton"]').isChecked(), false);
+assert.equal(await popup.locator('[data-toggle="hideClaimed"]').isChecked(), true);
+await inPopup(() => toggle('showButton'));
+assert.equal((await pill.innerText()).trim(), '3 claimed quests hidden');
 // The choices survive closing the popup.
 await inPopup(() => popup.selectOption('#sort', 'orbs'));
 await popup.reload();

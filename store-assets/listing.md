@@ -1,7 +1,7 @@
 # Quest Filter for Discord – store listing
 
 Copy-paste values for the Chrome Web Store and Microsoft Edge Add-ons dashboards.
-Package: `quest-filter-1.0.0.zip`.
+Package: built by the Store Release workflow.
 
 ## Name and short description
 
@@ -33,7 +33,7 @@ Tidy up Discord's quest page in the browser: hide claimed quests, and sort and f
 **Justification: storage**
 
 ```
-Saves the user's settings on the device: whether the filter is on, the sort order and which reward and quest types to show.
+Saves the user's settings on the device: whether the filter and each of its features are on, the sort order and which reward and quest types to show.
 ```
 
 **Justification: host access to discord.com, ptb.discord.com and canary.discord.com (content scripts)**
@@ -53,11 +53,11 @@ Finds the quest tiles on Discord's quest page and hides the ones already claimed
 Finished quests keep sitting on your Discord quest page and take up space. Quest Filter hides the ones you have already claimed, so you only see what is left to do.
 
 WHAT IT DOES
-• Hides quests whose reward you have already claimed.
+• Hides quests whose reward you have already claimed. You can switch this off.
 • Keeps quests whose reward is still waiting for you.
 • Sorts quests: most Orbs first, ending soonest or newest first.
 • Filters by reward (Orbs, decorations, in-game items, codes, Nitro) and by quest type (watch, play, stream, activity, console).
-• Shows how many are hidden in a small button at the bottom right. One click brings them back.
+• Shows how many are hidden in a small button at the bottom right. One click brings them back. The button has its own switch.
 • Leaves your "Claimed Quests" view as it is.
 • Has an on/off button in the toolbar popup.
 
@@ -94,7 +94,7 @@ quest page cleanup
 ## Notes for certification (Edge) / test instructions (Chrome)
 
 ```
-Sign in at https://discord.com/quest-home with any account that has at least one claimed quest. The claimed quests disappear and a button at the bottom right shows how many are hidden. The toolbar popup switches the filter off and on and sets the sort order and filters. Without a claimed quest the page is unchanged.
+Sign in at https://discord.com/quest-home with any account that has at least one claimed quest. The claimed quests disappear and a button at the bottom right shows how many are hidden. The toolbar popup switches the filter off and on, switches hiding of claimed quests and the button on the quest page, and sets the sort order and filters. Without a claimed quest the page is unchanged.
 ```
 
 ## Maintainer notes

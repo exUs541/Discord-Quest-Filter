@@ -7,7 +7,7 @@
   const HIDDEN = 'data-qf-hidden';
   const SHOW_ALL = 'data-qf-show';
   const OFF = 'data-qf-off'; // set by bridge.js while the extension is switched off
-  const PREFS = 'data-qf-prefs'; // sort and filter choices, set by bridge.js
+  const PREFS = 'data-qf-prefs'; // feature switches, sort and filter choices, set by bridge.js
   // Fallback when the data cannot be read: the date line on a claimed tile.
   const CLAIMED_TEXT = /You claimed this reward|Du hast diese Belohnung[^\n]*beansprucht/i;
   const CLAIMED_TAB = /claimed|beansprucht|eingelöst/i;
@@ -97,6 +97,8 @@
       // Keep the defaults.
     }
     return {
+      hideClaimed: prefs.hideClaimed !== false,
+      showButton: prefs.showButton !== false,
       sort: prefs.sort ?? 'default',
       hiddenRewards: new Set(prefs.hiddenRewards),
       hiddenTasks: new Set(prefs.hiddenTasks),
@@ -189,8 +191,8 @@
     return `${claimed} claimed, ${filtered} filtered hidden`;
   }
 
-  function renderPill(counts) {
-    if (!counts.claimed && !counts.filtered && !counts.unreadable) {
+  function renderPill(counts, enabled) {
+    if (!enabled || (!counts.claimed && !counts.filtered && !counts.unreadable)) {
       pill?.remove();
       pill = null;
       return;
@@ -216,9 +218,16 @@
     if (!pill.isConnected) document.body.append(pill);
   }
 
+  let appliedSettings = '';
   function scan() {
-    const active =
-      !document.documentElement.hasAttribute(OFF) && /quest/i.test(location.pathname) && !onClaimedView();
+    const root = document.documentElement;
+    // A changed setting takes effect at once, even after "show hidden quests".
+    const settings = `${root.hasAttribute(OFF)}${root.getAttribute(PREFS)}`;
+    if (settings !== appliedSettings) {
+      appliedSettings = settings;
+      root.removeAttribute(SHOW_ALL);
+    }
+    const active = !root.hasAttribute(OFF) && /quest/i.test(location.pathname) && !onClaimedView();
     const prefs = readPrefs();
     const entries = active
       ? [...document.querySelectorAll(TILE)].map((tile) => ({ cell: cellOf(tile), info: describe(tile) }))
@@ -227,7 +236,7 @@
     const hidden = new Set();
     const counts = { claimed: 0, filtered: 0, unreadable: false };
     for (const { cell, info } of entries) {
-      if (info.claimed) counts.claimed++;
+      if (info.claimed && prefs.hideClaimed) counts.claimed++;
       else if (isFilteredOut(info, prefs)) counts.filtered++;
       else continue;
       hidden.add(cell);
@@ -242,7 +251,7 @@
     }
     for (const cell of hidden) cell.setAttribute(HIDDEN, '');
     applyOrder(entries, SORT_KEYS[prefs.sort]);
-    renderPill(counts);
+    renderPill(counts, prefs.showButton);
   }
 
   let scheduled = false;
